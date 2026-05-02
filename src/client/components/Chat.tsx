@@ -3,7 +3,6 @@ import { useAgent } from "agents/react";
 import { useAgentChat } from "@cloudflare/ai-chat/react";
 import type { MCPServersState } from "agents";
 import { useKumoToastManager } from "@cloudflare/kumo/components/toast";
-import { Text } from "@cloudflare/kumo";
 import { ImageIcon as PhosphorImageIcon } from "@phosphor-icons/react";
 import type { ChatAgent } from "../../server/agent";
 import {
@@ -187,16 +186,27 @@ export function Chat() {
 
   return (
     <div
-      className="flex flex-col h-screen bg-kumo-elevated relative"
+      className="flex flex-col relative"
+      style={{ height: "100dvh", backgroundColor: "var(--treat-bg)" }}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
     >
       {isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-kumo-elevated/80 backdrop-blur-sm border-2 border-dashed border-kumo-brand rounded-xl m-2 pointer-events-none">
-          <div className="flex flex-col items-center gap-2 text-kumo-brand">
-            <PhosphorImageIcon size={40} />
-            <Text variant="heading3">Drop images here</Text>
+        <div
+          className="absolute inset-0 z-50 flex items-center justify-center m-2 pointer-events-none"
+          style={{
+            backgroundColor: "rgba(255,250,245,0.85)",
+            backdropFilter: "blur(6px)",
+            border: "2px dashed var(--treat-sage)",
+            borderRadius: 16
+          }}
+        >
+          <div className="flex flex-col items-center gap-2" style={{ color: "var(--treat-text-strong)" }}>
+            <PhosphorImageIcon size={36} />
+            <span style={{ fontFamily: "var(--treat-font-body)", fontSize: 15, fontWeight: 500 }}>
+              drop images here
+            </span>
           </div>
         </div>
       )}

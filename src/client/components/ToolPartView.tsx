@@ -1,5 +1,4 @@
 import { getToolName, isToolUIPart, type UIMessage } from "ai";
-import { Badge, Button, Surface, Text } from "@cloudflare/kumo";
 import { GearIcon, CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
 
 interface ToolPartViewProps {
@@ -9,6 +8,47 @@ interface ToolPartViewProps {
     approved: boolean;
   }) => void;
 }
+
+const toolCard: React.CSSProperties = {
+  maxWidth: "85%",
+  padding: "10px 14px",
+  borderRadius: "4px 16px 16px 16px",
+  border: "1px solid var(--treat-border)",
+  backgroundColor: "var(--treat-surface)",
+  fontFamily: "var(--treat-font-body)",
+  fontSize: 13,
+  color: "var(--treat-text)"
+};
+
+const toolRow: React.CSSProperties = {
+  display: "flex",
+  alignItems: "center",
+  gap: 6
+};
+
+const badge: React.CSSProperties = {
+  display: "inline-block",
+  padding: "1px 7px",
+  borderRadius: 10,
+  fontSize: 11,
+  fontWeight: 500,
+  backgroundColor: "var(--treat-sage-light)",
+  color: "var(--treat-text-strong)"
+};
+
+const pre: React.CSSProperties = {
+  marginTop: 8,
+  padding: "8px 10px",
+  borderRadius: 8,
+  backgroundColor: "var(--treat-card)",
+  border: "1px solid var(--treat-border)",
+  fontSize: 11,
+  fontFamily: "monospace",
+  color: "var(--treat-text-muted)",
+  whiteSpace: "pre-wrap",
+  overflowX: "auto",
+  maxHeight: 160
+};
 
 export function ToolPartView({
   part,
@@ -20,20 +60,14 @@ export function ToolPartView({
   if (part.state === "output-available") {
     return (
       <div className="flex justify-start">
-        <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
-          <div className="flex items-center gap-2 mb-1">
-            <GearIcon size={14} className="text-kumo-inactive" />
-            <Text size="xs" variant="secondary" bold>
-              {toolName}
-            </Text>
-            <Badge variant="secondary">Done</Badge>
+        <div style={toolCard}>
+          <div style={toolRow}>
+            <GearIcon size={13} style={{ color: "var(--treat-sage)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>{toolName}</span>
+            <span style={badge}>Done</span>
           </div>
-          <div className="font-mono">
-            <Text size="xs" variant="secondary">
-              {JSON.stringify(part.output, null, 2)}
-            </Text>
-          </div>
-        </Surface>
+          <pre style={pre}>{JSON.stringify(part.output, null, 2)}</pre>
+        </div>
       </div>
     );
   }
@@ -42,43 +76,71 @@ export function ToolPartView({
     const approvalId = (part.approval as { id?: string })?.id;
     return (
       <div className="flex justify-start">
-        <Surface className="max-w-[85%] px-4 py-3 rounded-xl ring-2 ring-kumo-warning">
-          <div className="flex items-center gap-2 mb-2">
-            <GearIcon size={14} className="text-kumo-warning" />
-            <Text size="sm" bold>
+        <div
+          style={{
+            ...toolCard,
+            border: "1.5px solid var(--treat-caramel)",
+            backgroundColor: "rgba(200,149,108,0.07)"
+          }}
+        >
+          <div style={{ ...toolRow, marginBottom: 6 }}>
+            <GearIcon size={13} style={{ color: "var(--treat-caramel)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>
               Approval needed: {toolName}
-            </Text>
+            </span>
           </div>
-          <div className="font-mono mb-3">
-            <Text size="xs" variant="secondary">
-              {JSON.stringify(part.input, null, 2)}
-            </Text>
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variant="primary"
-              size="sm"
-              icon={<CheckCircleIcon size={14} />}
+          <pre style={pre}>{JSON.stringify(part.input, null, 2)}</pre>
+          <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
+            <button
+              type="button"
               onClick={() =>
                 approvalId &&
                 addToolApprovalResponse({ id: approvalId, approved: true })
               }
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                padding: "5px 12px",
+                borderRadius: "4px 12px 12px 4px",
+                border: "none",
+                backgroundColor: "var(--treat-primary)",
+                color: "#FFFFFF",
+                fontFamily: "var(--treat-font-body)",
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: "pointer"
+              }}
             >
+              <CheckCircleIcon size={13} />
               Approve
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              icon={<XCircleIcon size={14} />}
+            </button>
+            <button
+              type="button"
               onClick={() =>
                 approvalId &&
                 addToolApprovalResponse({ id: approvalId, approved: false })
               }
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 5,
+                padding: "5px 12px",
+                borderRadius: "4px 12px 12px 4px",
+                border: "1px solid var(--treat-border)",
+                backgroundColor: "var(--treat-card)",
+                color: "var(--treat-text)",
+                fontFamily: "var(--treat-font-body)",
+                fontSize: 12,
+                fontWeight: 500,
+                cursor: "pointer"
+              }}
             >
+              <XCircleIcon size={13} />
               Reject
-            </Button>
+            </button>
           </div>
-        </Surface>
+        </div>
       </div>
     );
   }
@@ -90,15 +152,15 @@ export function ToolPartView({
   ) {
     return (
       <div className="flex justify-start">
-        <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
-          <div className="flex items-center gap-2">
-            <XCircleIcon size={14} className="text-kumo-danger" />
-            <Text size="xs" variant="secondary" bold>
-              {toolName}
-            </Text>
-            <Badge variant="secondary">Rejected</Badge>
+        <div style={toolCard}>
+          <div style={toolRow}>
+            <XCircleIcon size={13} style={{ color: "var(--treat-gentle-no)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>{toolName}</span>
+            <span style={{ ...badge, backgroundColor: "rgba(196,123,107,0.15)", color: "var(--treat-gentle-no)" }}>
+              Rejected
+            </span>
           </div>
-        </Surface>
+        </div>
       </div>
     );
   }
@@ -106,14 +168,15 @@ export function ToolPartView({
   if (part.state === "input-available" || part.state === "input-streaming") {
     return (
       <div className="flex justify-start">
-        <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
-          <div className="flex items-center gap-2">
-            <GearIcon size={14} className="text-kumo-inactive animate-spin" />
-            <Text size="xs" variant="secondary">
-              Running {toolName}...
-            </Text>
+        <div style={toolCard}>
+          <div style={toolRow}>
+            <GearIcon
+              size={13}
+              style={{ color: "var(--treat-sage)", flexShrink: 0, animation: "spin 1s linear infinite" }}
+            />
+            <span style={{ color: "var(--treat-text-muted)" }}>Running {toolName}…</span>
           </div>
-        </Surface>
+        </div>
       </div>
     );
   }
