@@ -1,17 +1,19 @@
 import { getToolName, isToolUIPart, type UIMessage } from "ai";
 import { Badge, Button, Surface, Text } from "@cloudflare/kumo";
-import {
-  GearIcon,
-  CheckCircleIcon,
-  XCircleIcon
-} from "@phosphor-icons/react";
+import { GearIcon, CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
 
 interface ToolPartViewProps {
   part: UIMessage["parts"][number];
-  addToolApprovalResponse: (response: { id: string; approved: boolean }) => void;
+  addToolApprovalResponse: (response: {
+    id: string;
+    approved: boolean;
+  }) => void;
 }
 
-export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProps) {
+export function ToolPartView({
+  part,
+  addToolApprovalResponse
+}: ToolPartViewProps) {
   if (!isToolUIPart(part)) return null;
   const toolName = getToolName(part);
 
@@ -21,7 +23,9 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
         <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
           <div className="flex items-center gap-2 mb-1">
             <GearIcon size={14} className="text-kumo-inactive" />
-            <Text size="xs" variant="secondary" bold>{toolName}</Text>
+            <Text size="xs" variant="secondary" bold>
+              {toolName}
+            </Text>
             <Badge variant="secondary">Done</Badge>
           </div>
           <div className="font-mono">
@@ -41,7 +45,9 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
         <Surface className="max-w-[85%] px-4 py-3 rounded-xl ring-2 ring-kumo-warning">
           <div className="flex items-center gap-2 mb-2">
             <GearIcon size={14} className="text-kumo-warning" />
-            <Text size="sm" bold>Approval needed: {toolName}</Text>
+            <Text size="sm" bold>
+              Approval needed: {toolName}
+            </Text>
           </div>
           <div className="font-mono mb-3">
             <Text size="xs" variant="secondary">
@@ -53,7 +59,10 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
               variant="primary"
               size="sm"
               icon={<CheckCircleIcon size={14} />}
-              onClick={() => approvalId && addToolApprovalResponse({ id: approvalId, approved: true })}
+              onClick={() =>
+                approvalId &&
+                addToolApprovalResponse({ id: approvalId, approved: true })
+              }
             >
               Approve
             </Button>
@@ -61,7 +70,10 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
               variant="secondary"
               size="sm"
               icon={<XCircleIcon size={14} />}
-              onClick={() => approvalId && addToolApprovalResponse({ id: approvalId, approved: false })}
+              onClick={() =>
+                approvalId &&
+                addToolApprovalResponse({ id: approvalId, approved: false })
+              }
             >
               Reject
             </Button>
@@ -73,14 +85,17 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
 
   if (
     part.state === "output-denied" ||
-    ("approval" in part && (part.approval as { approved?: boolean })?.approved === false)
+    ("approval" in part &&
+      (part.approval as { approved?: boolean })?.approved === false)
   ) {
     return (
       <div className="flex justify-start">
         <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
           <div className="flex items-center gap-2">
             <XCircleIcon size={14} className="text-kumo-danger" />
-            <Text size="xs" variant="secondary" bold>{toolName}</Text>
+            <Text size="xs" variant="secondary" bold>
+              {toolName}
+            </Text>
             <Badge variant="secondary">Rejected</Badge>
           </div>
         </Surface>
@@ -94,7 +109,9 @@ export function ToolPartView({ part, addToolApprovalResponse }: ToolPartViewProp
         <Surface className="max-w-[85%] px-4 py-2.5 rounded-xl ring ring-kumo-line">
           <div className="flex items-center gap-2">
             <GearIcon size={14} className="text-kumo-inactive animate-spin" />
-            <Text size="xs" variant="secondary">Running {toolName}...</Text>
+            <Text size="xs" variant="secondary">
+              Running {toolName}...
+            </Text>
           </div>
         </Surface>
       </div>

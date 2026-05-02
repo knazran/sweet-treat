@@ -38,7 +38,10 @@ export function ChatHeader({
   useEffect(() => {
     if (!showMcpPanel) return;
     function handleClickOutside(e: MouseEvent) {
-      if (mcpPanelRef.current && !mcpPanelRef.current.contains(e.target as Node)) {
+      if (
+        mcpPanelRef.current &&
+        !mcpPanelRef.current.contains(e.target as Node)
+      ) {
         setShowMcpPanel(false);
       }
     }
@@ -104,7 +107,11 @@ export function ChatHeader({
               </div>
             )}
           </div>
-          <Button variant="secondary" icon={<TrashIcon size={16} />} onClick={onClear}>
+          <Button
+            variant="secondary"
+            icon={<TrashIcon size={16} />}
+            onClick={onClear}
+          >
             Clear
           </Button>
         </div>

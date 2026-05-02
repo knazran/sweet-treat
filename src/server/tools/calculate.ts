@@ -7,9 +7,7 @@ export const calculateTool = tool({
   inputSchema: z.object({
     a: z.number().describe("First number"),
     b: z.number().describe("Second number"),
-    operator: z
-      .enum(["+", "-", "*", "/", "%"])
-      .describe("Arithmetic operator")
+    operator: z.enum(["+", "-", "*", "/", "%"]).describe("Arithmetic operator")
   }),
   needsApproval: async ({ a, b }) => Math.abs(a) > 1000 || Math.abs(b) > 1000,
   execute: async ({ a, b, operator }) => {

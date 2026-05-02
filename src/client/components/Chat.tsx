@@ -33,8 +33,14 @@ export function Chat() {
     agent: "ChatAgent",
     onOpen: useCallback(() => setConnected(true), []),
     onClose: useCallback(() => setConnected(false), []),
-    onError: useCallback((error: Event) => console.error("WebSocket error:", error), []),
-    onMcpUpdate: useCallback((state: MCPServersState) => setMcpState(state), []),
+    onError: useCallback(
+      (error: Event) => console.error("WebSocket error:", error),
+      []
+    ),
+    onMcpUpdate: useCallback(
+      (state: MCPServersState) => setMcpState(state),
+      []
+    ),
     onMessage: useCallback(
       (message: MessageEvent) => {
         try {

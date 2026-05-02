@@ -1,6 +1,10 @@
 import { useRef } from "react";
 import { Button, InputArea } from "@cloudflare/kumo";
-import { PaperPlaneRightIcon, StopIcon, PaperclipIcon } from "@phosphor-icons/react";
+import {
+  PaperPlaneRightIcon,
+  StopIcon,
+  PaperclipIcon
+} from "@phosphor-icons/react";
 import type { Attachment } from "../utils/attachment";
 import { AttachmentPreview } from "./AttachmentPreview";
 
@@ -35,7 +39,10 @@ export function ChatInput({
   return (
     <div className="border-t border-kumo-line bg-kumo-base">
       <form
-        onSubmit={(e) => { e.preventDefault(); onSend(); }}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onSend();
+        }}
         className="max-w-3xl mx-auto px-5 py-4"
       >
         <input
@@ -50,7 +57,10 @@ export function ChatInput({
           }}
         />
 
-        <AttachmentPreview attachments={attachments} onRemove={onRemoveAttachment} />
+        <AttachmentPreview
+          attachments={attachments}
+          onRemove={onRemoveAttachment}
+        />
 
         <div className="flex items-end gap-3 rounded-xl border border-kumo-line bg-kumo-base p-3 shadow-sm focus-within:ring-2 focus-within:ring-kumo-ring focus-within:border-transparent transition-shadow">
           <Button
@@ -68,7 +78,10 @@ export function ChatInput({
             value={input}
             onValueChange={onInputChange}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); onSend(); }
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                onSend();
+              }
             }}
             onInput={(e) => {
               const el = e.currentTarget;
@@ -76,7 +89,11 @@ export function ChatInput({
               el.style.height = `${el.scrollHeight}px`;
             }}
             onPaste={onPaste}
-            placeholder={attachments.length > 0 ? "Add a message or send images..." : "Send a message..."}
+            placeholder={
+              attachments.length > 0
+                ? "Add a message or send images..."
+                : "Send a message..."
+            }
             disabled={!connected || isStreaming}
             rows={1}
             className="flex-1 ring-0! focus:ring-0! shadow-none! bg-transparent! outline-none! resize-none max-h-40"
@@ -97,7 +114,9 @@ export function ChatInput({
               variant="primary"
               shape="square"
               aria-label="Send message"
-              disabled={(!input.trim() && attachments.length === 0) || !connected}
+              disabled={
+                (!input.trim() && attachments.length === 0) || !connected
+              }
               icon={<PaperPlaneRightIcon size={18} />}
               className="mb-0.5"
             />

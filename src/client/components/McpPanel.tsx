@@ -17,7 +17,12 @@ interface McpPanelProps {
   onClose: () => void;
 }
 
-export function McpPanel({ mcpState, onAddServer, onRemoveServer, onClose }: McpPanelProps) {
+export function McpPanel({
+  mcpState,
+  onAddServer,
+  onRemoveServer,
+  onClose
+}: McpPanelProps) {
   const [mcpName, setMcpName] = useState("");
   const [mcpUrl, setMcpUrl] = useState("");
   const [isAddingServer, setIsAddingServer] = useState(false);
@@ -45,7 +50,9 @@ export function McpPanel({ mcpState, onAddServer, onRemoveServer, onClose }: Mcp
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <PlugsConnectedIcon size={16} className="text-kumo-accent" />
-          <Text size="sm" bold>MCP Servers</Text>
+          <Text size="sm" bold>
+            MCP Servers
+          </Text>
           {serverEntries.length > 0 && (
             <Badge variant="secondary">{serverEntries.length}</Badge>
           )}
@@ -91,17 +98,34 @@ export function McpPanel({ mcpState, onAddServer, onRemoveServer, onClose }: Mcp
       {serverEntries.length > 0 && (
         <div className="space-y-2 max-h-60 overflow-y-auto">
           {serverEntries.map(([id, server]) => (
-            <div key={id} className="flex items-start justify-between p-2.5 rounded-lg border border-kumo-line">
+            <div
+              key={id}
+              className="flex items-start justify-between p-2.5 rounded-lg border border-kumo-line"
+            >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-kumo-default truncate">{server.name}</span>
-                  <Badge variant={server.state === "ready" ? "primary" : server.state === "failed" ? "destructive" : "secondary"}>
+                  <span className="text-sm font-medium text-kumo-default truncate">
+                    {server.name}
+                  </span>
+                  <Badge
+                    variant={
+                      server.state === "ready"
+                        ? "primary"
+                        : server.state === "failed"
+                          ? "destructive"
+                          : "secondary"
+                    }
+                  >
                     {server.state}
                   </Badge>
                 </div>
-                <span className="text-xs font-mono text-kumo-subtle truncate block mt-0.5">{server.server_url}</span>
+                <span className="text-xs font-mono text-kumo-subtle truncate block mt-0.5">
+                  {server.server_url}
+                </span>
                 {server.state === "failed" && server.error && (
-                  <span className="text-xs text-red-500 block mt-0.5">{server.error}</span>
+                  <span className="text-xs text-red-500 block mt-0.5">
+                    {server.error}
+                  </span>
                 )}
               </div>
               <div className="flex items-center gap-1 shrink-0 ml-2">
@@ -110,7 +134,13 @@ export function McpPanel({ mcpState, onAddServer, onRemoveServer, onClose }: Mcp
                     variant="primary"
                     size="sm"
                     icon={<SignInIcon size={12} />}
-                    onClick={() => window.open(server.auth_url as string, "oauth", "width=600,height=800")}
+                    onClick={() =>
+                      window.open(
+                        server.auth_url as string,
+                        "oauth",
+                        "width=600,height=800"
+                      )
+                    }
                   >
                     Auth
                   </Button>
@@ -134,7 +164,8 @@ export function McpPanel({ mcpState, onAddServer, onRemoveServer, onClose }: Mcp
           <div className="flex items-center gap-2">
             <WrenchIcon size={14} className="text-kumo-subtle" />
             <span className="text-xs text-kumo-subtle">
-              {mcpToolCount} tool{mcpToolCount !== 1 ? "s" : ""} available from MCP servers
+              {mcpToolCount} tool{mcpToolCount !== 1 ? "s" : ""} available from
+              MCP servers
             </span>
           </div>
         </div>

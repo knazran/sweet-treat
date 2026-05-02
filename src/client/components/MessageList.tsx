@@ -14,7 +14,10 @@ interface MessageListProps {
   messages: UIMessage[];
   isStreaming: boolean;
   showDebug: boolean;
-  addToolApprovalResponse: (response: { id: string; approved: boolean }) => void;
+  addToolApprovalResponse: (response: {
+    id: string;
+    approved: boolean;
+  }) => void;
   onSendPrompt: (text: string) => void;
 }
 
@@ -63,7 +66,8 @@ export function MessageList({
 
         {messages.map((message: UIMessage, index: number) => {
           const isUser = message.role === "user";
-          const isLastAssistant = message.role === "assistant" && index === messages.length - 1;
+          const isLastAssistant =
+            message.role === "assistant" && index === messages.length - 1;
 
           return (
             <div key={message.id} className="space-y-2">
@@ -99,13 +103,22 @@ export function MessageList({
                       <details className="max-w-[85%] w-full" open={!isDone}>
                         <summary className="flex items-center gap-2 cursor-pointer px-3 py-2 rounded-lg bg-purple-500/10 border border-purple-500/20 text-sm select-none">
                           <BrainIcon size={14} className="text-purple-400" />
-                          <span className="font-medium text-kumo-default">Reasoning</span>
+                          <span className="font-medium text-kumo-default">
+                            Reasoning
+                          </span>
                           {isDone ? (
-                            <span className="text-xs text-kumo-success">Complete</span>
+                            <span className="text-xs text-kumo-success">
+                              Complete
+                            </span>
                           ) : (
-                            <span className="text-xs text-kumo-brand">Thinking...</span>
+                            <span className="text-xs text-kumo-brand">
+                              Thinking...
+                            </span>
                           )}
-                          <CaretDownIcon size={14} className="ml-auto text-kumo-inactive" />
+                          <CaretDownIcon
+                            size={14}
+                            className="ml-auto text-kumo-inactive"
+                          />
                         </summary>
                         <pre className="mt-2 px-3 py-2 rounded-lg bg-kumo-control text-xs text-kumo-default whitespace-pre-wrap overflow-auto max-h-64">
                           {reasoning.text}
@@ -119,7 +132,9 @@ export function MessageList({
                 .filter(
                   (part): part is Extract<typeof part, { type: "file" }> =>
                     part.type === "file" &&
-                    (part as { mediaType?: string }).mediaType?.startsWith("image/") === true
+                    (part as { mediaType?: string }).mediaType?.startsWith(
+                      "image/"
+                    ) === true
                 )
                 .map((part, i) => (
                   <div

@@ -6,7 +6,10 @@ interface AttachmentPreviewProps {
   onRemove: (id: string) => void;
 }
 
-export function AttachmentPreview({ attachments, onRemove }: AttachmentPreviewProps) {
+export function AttachmentPreview({
+  attachments,
+  onRemove
+}: AttachmentPreviewProps) {
   if (attachments.length === 0) return null;
   return (
     <div className="flex gap-2 mb-2 flex-wrap">
@@ -15,7 +18,11 @@ export function AttachmentPreview({ attachments, onRemove }: AttachmentPreviewPr
           key={att.id}
           className="relative group rounded-lg border border-kumo-line bg-kumo-control overflow-hidden"
         >
-          <img src={att.preview} alt={att.file.name} className="h-16 w-16 object-cover" />
+          <img
+            src={att.preview}
+            alt={att.file.name}
+            className="h-16 w-16 object-cover"
+          />
           <button
             type="button"
             onClick={() => onRemove(att.id)}
