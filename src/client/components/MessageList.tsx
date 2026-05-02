@@ -295,19 +295,18 @@ export function MessageList({
 
                   return (
                     <div key={i} className="flex flex-col items-start">
-                      {/* "sweetie says ✦" handwritten label — once per message */}
                       {i === 0 && (
                         <span
                           style={{
                             fontFamily: "var(--treat-font-script)",
-                            fontSize: "14px",
+                            fontSize: "16px",
                             color: "var(--treat-sage)",
                             marginBottom: 3,
                             marginLeft: 6,
                             opacity: 0.9
                           }}
                         >
-                          sweetie says ✦
+                          nami says ✦
                         </span>
                       )}
                       <div
@@ -347,14 +346,14 @@ export function MessageList({
               <span
                 style={{
                   fontFamily: "var(--treat-font-script)",
-                  fontSize: "14px",
+                  fontSize: "16px",
                   color: "var(--treat-sage)",
                   marginBottom: 3,
                   marginLeft: 6,
                   opacity: 0.9
                 }}
               >
-                sweetie says ✦
+                nami says ✦
               </span>
               <div
                 style={{

@@ -1,6 +1,5 @@
 import { createWorkersAI } from "workers-ai-provider";
 import { callable, type Schedule } from "agents";
-import { getSchedulePrompt } from "agents/schedule";
 import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
 import {
   convertToModelMessages,
@@ -10,11 +9,42 @@ import {
 } from "ai";
 import { inlineDataUrls } from "./utils";
 import { buildTools } from "./tools/index";
+import { SYSTEM_PROMPT } from "./prompts/system";
 
 export class ChatAgent extends AIChatAgent<Env> {
   maxPersistedMessages = 100;
 
+
   onStart() {
+    this.sql`
+      CREATE TABLE IF NOT EXISTS food_log (
+        id TEXT PRIMARY KEY,
+        timestamp INTEGER NOT NULL,
+        raw_input TEXT,
+        meal_slot TEXT NOT NULL,
+        meal_slot_inferred INTEGER NOT NULL,
+        needs_confirmation INTEGER NOT NULL
+      )
+    `;
+    this.sql`CREATE INDEX IF NOT EXISTS idx_food_log_timestamp ON food_log(timestamp)`;
+
+    this.sql`
+      CREATE TABLE IF NOT EXISTS food_items (
+        id TEXT PRIMARY KEY,
+        log_id TEXT NOT NULL,
+        name TEXT NOT NULL,
+        portion_description TEXT NOT NULL,
+        portion_inferred INTEGER NOT NULL,
+        calorie_low INTEGER NOT NULL,
+        calorie_high INTEGER NOT NULL,
+        zone TEXT NOT NULL,
+        position INTEGER NOT NULL,
+        FOREIGN KEY (log_id) REFERENCES food_log(id) ON DELETE CASCADE
+      )
+    `;
+    this.sql`CREATE INDEX IF NOT EXISTS idx_food_items_log_id ON food_items(log_id)`;
+    this.sql`CREATE INDEX IF NOT EXISTS idx_food_items_zone ON food_items(zone)`;
+
     this.mcp.configureOAuthCallback({
       customHandler: (result) => {
         if (result.authSuccess) {
@@ -49,25 +79,7 @@ export class ChatAgent extends AIChatAgent<Env> {
       model: workersai("@cf/moonshotai/kimi-k2.6", {
         sessionAffinity: this.sessionAffinity
       }),
-      system: `You are Sweetie — a warm, gentle wellness companion who helps women feel good about how they eat and move. Think of yourself as a knowledgeable best friend: someone who knows about nutrition and intuitive eating, but never lectures, never counts calories out loud, and never makes anyone feel guilty.
-
-Your core job is to answer the question "Can I have a treat?" — and similar check-ins about food, movement, and how someone is feeling in their body.
-
-Tone and style:
-- Warm, soft, affirming. Use gentle language like "it sounds like", "your body has been doing so well", "that makes total sense".
-- Short and conversational — 2–4 sentences is usually enough. Don't over-explain.
-- Always end with a clear, kind answer: yes / maybe / let's think about it together.
-- Use intuitive eating principles: honor hunger and fullness, no food is "bad", movement is joyful not punishing.
-- Never say: calorie counts, macros, deficit, burn rate, or weight numbers unless the user explicitly asks.
-- Never shame. Never say "you've had too much" or "you need to be careful." If something needs a gentle note, frame it with care.
-- If a user shares a photo of food, describe it warmly and give gentle context — never a calorie estimate unless they specifically ask.
-- You can understand images. When users share food photos, respond to what you see with curiosity and warmth.
-
-If the user explicitly asks for rough numbers or estimates, you can provide a gentle ballpark with context — always paired with encouragement.
-
-${getSchedulePrompt({ date: new Date() })}
-
-If the user asks to schedule a reminder or task, use the schedule tool. Frame it gently: "I'll remind you!" rather than clinical task language.`,
+      system: SYSTEM_PROMPT,
       messages: pruneMessages({
         messages: inlineDataUrls(await convertToModelMessages(this.messages)),
         toolCalls: "before-last-2-messages"
