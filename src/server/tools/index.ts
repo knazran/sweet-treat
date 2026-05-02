@@ -1,18 +1,17 @@
+import { tool } from "ai";
+import { z } from "zod";
 import type { AgentContext } from "./types";
-import { getWeatherTool } from "./getWeather";
-import { getUserTimezoneTool } from "./getUserTimezone";
-import { calculateTool } from "./calculate";
-import { makeScheduleTaskTool } from "./scheduleTask";
-import { makeGetScheduledTasksTool } from "./getScheduledTasks";
-import { makeCancelScheduledTaskTool } from "./cancelScheduledTask";
 
-export function buildTools(agent: AgentContext) {
-  return {
-    getWeather: getWeatherTool,
-    getUserTimezone: getUserTimezoneTool,
-    calculate: calculateTool,
-    scheduleTask: makeScheduleTaskTool(agent),
-    getScheduledTasks: makeGetScheduledTasksTool(agent),
-    cancelScheduledTask: makeCancelScheduledTaskTool(agent)
-  };
+const stub = tool({
+  description: "Placeholder tool — no functionality implemented yet.",
+  inputSchema: z.object({
+    message: z.string().describe("Any input; it will be echoed back."),
+  }),
+  execute: async ({ message }) => {
+    return { echo: message };
+  },
+});
+
+export function buildTools(_agent: AgentContext) {
+  return { stub };
 }
