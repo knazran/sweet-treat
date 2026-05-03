@@ -100,7 +100,7 @@ export function LogFoodConfirmCard({
         <div style={mealLabel}>Logging for {label}</div>
         <div>
           {input.items.map((item, i) => (
-            <div key={i} style={itemRow}>
+            <div key={`${item.name}-${i}`} style={itemRow}>
               <span style={itemName}>{item.name}</span>
               <span style={{ color: "var(--treat-text-muted)" }}>—</span>
               <span style={itemPortion}>{item.portion.description}</span>
@@ -111,7 +111,7 @@ export function LogFoodConfirmCard({
           <button
             type="button"
             style={primaryBtn}
-            onClick={() => addToolApprovalResponse({ id: approvalId, approved: true })}
+            onClick={() => approvalId && addToolApprovalResponse({ id: approvalId, approved: true })}
           >
             <CheckCircleIcon size={13} />
             Log it
@@ -119,7 +119,7 @@ export function LogFoodConfirmCard({
           <button
             type="button"
             style={secondaryBtn}
-            onClick={() => addToolApprovalResponse({ id: approvalId, approved: false })}
+            onClick={() => approvalId && addToolApprovalResponse({ id: approvalId, approved: false })}
           >
             <XCircleIcon size={13} />
             Not quite
