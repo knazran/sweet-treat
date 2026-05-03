@@ -47,6 +47,7 @@ export function buildLogFoodTool(agent: AgentContext) {
       "Call this whenever the user reports eating or drinking something. " +
       "If askAboutPortion is true, do NOT persist — instead ask one gentle question about the portion, then call this tool again with the answer.",
     inputSchema: LogFoodSchema,
+    needsApproval: () => true,
     execute: async (input: z.infer<typeof LogFoodSchema>) => {
       if (input.askAboutPortion) {
         return { logged: false, action: "ask_portion" };
