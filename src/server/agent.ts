@@ -1,19 +1,14 @@
 import { createWorkersAI } from "workers-ai-provider";
+import { createGateway } from "@ai-sdk/gateway";
 import { callable, type Schedule } from "agents";
 import { AIChatAgent, type OnChatMessageOptions } from "@cloudflare/ai-chat";
-import {
-  convertToModelMessages,
-  pruneMessages,
-  stepCountIs,
-  streamText
-} from "ai";
+import { convertToModelMessages, pruneMessages, stepCountIs, streamText } from "ai";
 import { inlineDataUrls } from "./utils";
 import { buildTools } from "./tools/index";
 import { SYSTEM_PROMPT } from "./prompts/system";
 
 export class ChatAgent extends AIChatAgent<Env> {
   maxPersistedMessages = 100;
-
 
   onStart() {
     this.sql`
@@ -73,36 +68,26 @@ export class ChatAgent extends AIChatAgent<Env> {
 
   async onChatMessage(_onFinish: unknown, options?: OnChatMessageOptions) {
     const mcpTools = this.mcp.getAITools();
-    const workersai = createWorkersAI({ binding: this.env.AI });
+
+    const model =
+      this.env.AI_PROVIDER === "gateway"
+        ? createGateway({ apiKey: this.env.VERCEL_AI_GATEWAY_KEY })("moonshotai/kimi-k2.6")
+        : createWorkersAI({ binding: this.env.AI })("@cf/moonshotai/kimi-k2.6", {
+            sessionAffinity: this.sessionAffinity
+          });
 
     const result = streamText({
-      model: workersai("@cf/moonshotai/kimi-k2.6", {
-        sessionAffinity: this.sessionAffinity
-      }),
+      model,
       system: SYSTEM_PROMPT,
       messages: pruneMessages({
         messages: inlineDataUrls(await convertToModelMessages(this.messages)),
         toolCalls: "before-last-2-messages"
       }),
-      tools: {
-        ...mcpTools,
-        ...buildTools(this)
-      },
+      tools: { ...mcpTools, ...buildTools(this) },
       stopWhen: stepCountIs(5),
       abortSignal: options?.abortSignal
     });
 
     return result.toUIMessageStreamResponse();
-  }
-
-  async executeTask(description: string, _task: Schedule<string>) {
-    console.log(`Executing scheduled task: ${description}`);
-    this.broadcast(
-      JSON.stringify({
-        type: "scheduled-task",
-        description,
-        timestamp: new Date().toISOString()
-      })
-    );
   }
 }

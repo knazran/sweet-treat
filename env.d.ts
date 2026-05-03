@@ -10,4 +10,7 @@ declare namespace Cloudflare {
 		ChatAgent: DurableObjectNamespace<import("./src/server/index").ChatAgent>;
 	}
 }
-interface Env extends Cloudflare.Env {}
+interface Env extends Cloudflare.Env {
+	VERCEL_AI_GATEWAY_KEY: string;
+	AI_PROVIDER?: string;
+}

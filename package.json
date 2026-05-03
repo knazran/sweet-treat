@@ -17,9 +17,12 @@
     "types": "wrangler types env.d.ts --include-runtime false",
     "format": "oxfmt --write .",
     "lint": "oxlint src/",
-    "check": "oxfmt --check . && oxlint src/ && tsc"
+    "check": "oxfmt --check . && oxlint src/ && tsc",
+    "eval": "tsx --env-file .env evals/run.ts"
   },
   "dependencies": {
+    "@ai-sdk/gateway": "^3.0.109",
+    "@anthropic-ai/sdk": "^0.92.0",
     "@cloudflare/ai-chat": "^0.6.2",
     "@cloudflare/kumo": "^1.19.0",
     "@phosphor-icons/react": "^2.1.10",
@@ -45,6 +48,7 @@
     "oxfmt": "^0.47.0",
     "oxlint": "^1.62.0",
     "tailwindcss": "^4.2.4",
+    "tsx": "^4.19.4",
     "typescript": "^6.0.3",
     "vite": "^8.0.10",
     "wrangler": "^4.87.0"
