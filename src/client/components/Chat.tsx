@@ -111,11 +111,10 @@ export function Chat() {
   const handleClearToday = useCallback(async () => {
     try {
       await agent.stub.clearToday();
-      sendMessage({ role: "user", parts: [{ type: "text", text: "New day! Fresh start." }] });
     } catch (e) {
       console.error("Failed to clear today's log:", e);
     }
-  }, [agent, sendMessage]);
+  }, [agent]);
 
   const addFiles = useCallback((files: FileList | File[]) => {
     const images = Array.from(files).filter((f) => f.type.startsWith("image/"));

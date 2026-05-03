@@ -75,6 +75,14 @@ export class ChatAgent extends AIChatAgent<Env> {
     );
     this.sql`DELETE FROM food_items WHERE log_id IN (SELECT id FROM food_log WHERE timestamp >= ${todayMidnightUtc})`;
     this.sql`DELETE FROM food_log WHERE timestamp >= ${todayMidnightUtc}`;
+    await this.saveMessages((msgs) => [
+      ...msgs,
+      {
+        id: crypto.randomUUID(),
+        role: "assistant" as const,
+        parts: [{ type: "text" as const, text: "Fresh start! Today's food log has been cleared. Ready when you are ✦" }],
+      },
+    ]);
   }
 
   async onChatMessage(_onFinish: unknown, options?: OnChatMessageOptions) {
