@@ -60,8 +60,8 @@ export function buildCheckCaloriesTool(agent: AgentContext) {
       let signal: "on_track" | "slow_down";
       if (nothingLoggedYet) {
         signal = "on_track";
-      } else if (currentHour >= 23) {
-        // Too late to act — don't flag slow_down
+      } else if (currentHour >= 20) {
+        // After dinner time — too late to act meaningfully
         signal = "on_track";
       } else if (consumed > expectedByNow && mealsRemaining >= 1) {
         signal = "slow_down";
