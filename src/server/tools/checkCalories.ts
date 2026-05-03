@@ -55,7 +55,9 @@ export function buildCheckCaloriesTool(agent: AgentContext) {
         (slot) => !loggedSlots.has(slot)
       ).length;
 
-      const expectedByNow = DAILY_TARGET * (currentHour / 24);
+      const MAIN_MEALS = ["breakfast", "lunch", "dinner"];
+      const mealsTaken = MAIN_MEALS.filter((slot) => loggedSlots.has(slot)).length;
+      const expectedByNow = (DAILY_TARGET / 3) * mealsTaken - 300;
 
       let signal: "on_track" | "slow_down";
       if (nothingLoggedYet) {
