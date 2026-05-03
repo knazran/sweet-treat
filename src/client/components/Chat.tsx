@@ -81,14 +81,6 @@ export function Chat() {
     [agent]
   );
 
-  const handleClearToday = useCallback(async () => {
-    try {
-      await agent.stub.clearToday();
-    } catch (e) {
-      console.error("Failed to clear today's log:", e);
-    }
-  }, [agent]);
-
   const {
     messages,
     sendMessage,
@@ -115,6 +107,15 @@ export function Chat() {
   });
 
   const isStreaming = status === "streaming" || status === "submitted";
+
+  const handleClearToday = useCallback(async () => {
+    try {
+      await agent.stub.clearToday();
+      sendMessage({ role: "user", parts: [{ type: "text", text: "New day! Fresh start." }] });
+    } catch (e) {
+      console.error("Failed to clear today's log:", e);
+    }
+  }, [agent, sendMessage]);
 
   const addFiles = useCallback((files: FileList | File[]) => {
     const images = Array.from(files).filter((f) => f.type.startsWith("image/"));
