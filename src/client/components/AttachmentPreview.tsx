@@ -19,8 +19,8 @@ export function AttachmentPreview({
           className="relative group overflow-hidden"
           style={{
             borderRadius: 10,
-            border: "1px solid var(--treat-border)",
-            backgroundColor: "var(--treat-surface)"
+            border: "1px solid var(--kami-border)",
+            backgroundColor: "var(--kami-warm-sand)"
           }}
         >
           <img

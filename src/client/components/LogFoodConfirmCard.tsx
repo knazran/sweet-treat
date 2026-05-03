@@ -18,19 +18,19 @@ const MEAL_LABELS: Record<string, string> = {
 const card: React.CSSProperties = {
   maxWidth: "85%",
   padding: "14px 16px",
-  borderRadius: "4px 16px 16px 16px",
-  border: "1.5px solid var(--treat-caramel)",
-  backgroundColor: "rgba(200,149,108,0.07)",
-  fontFamily: "var(--treat-font-body)",
+  borderRadius: "8px",
+  border: "1.5px dashed var(--kami-border)",
+  backgroundColor: "var(--kami-ivory)",
+  fontFamily: "var(--kami-font-body)",
   fontSize: 13,
-  color: "var(--treat-text)"
+  color: "var(--kami-near-black)"
 };
 
 const mealLabel: React.CSSProperties = {
-  fontFamily: "var(--treat-font-script)",
+  fontFamily: "var(--kami-font-serif)",
   fontSize: "17px",
-  fontWeight: 600,
-  color: "var(--treat-text-strong)",
+  fontWeight: 500,
+  color: "var(--kami-brand)",
   marginBottom: 10
 };
 
@@ -43,11 +43,11 @@ const itemRow: React.CSSProperties = {
 
 const itemName: React.CSSProperties = {
   fontWeight: 500,
-  color: "var(--treat-text-strong)"
+  color: "var(--kami-dark-warm)"
 };
 
 const itemPortion: React.CSSProperties = {
-  color: "var(--treat-text-muted)",
+  color: "var(--kami-stone)",
   fontSize: 12
 };
 
@@ -62,14 +62,15 @@ const primaryBtn: React.CSSProperties = {
   alignItems: "center",
   gap: 5,
   padding: "6px 14px",
-  borderRadius: "4px 12px 12px 4px",
+  borderRadius: "8px",
   border: "none",
-  backgroundColor: "var(--treat-primary)",
-  color: "#FFFFFF",
-  fontFamily: "var(--treat-font-body)",
+  backgroundColor: "var(--kami-brand)",
+  color: "#faf9f5",
+  fontFamily: "var(--kami-font-body)",
   fontSize: 12,
-  fontWeight: 600,
-  cursor: "pointer"
+  fontWeight: 500,
+  cursor: "pointer",
+  boxShadow: "0 0 0 1px var(--kami-border)"
 };
 
 const secondaryBtn: React.CSSProperties = {
@@ -77,11 +78,11 @@ const secondaryBtn: React.CSSProperties = {
   alignItems: "center",
   gap: 5,
   padding: "6px 14px",
-  borderRadius: "4px 12px 12px 4px",
-  border: "1px solid var(--treat-sage-light)",
-  backgroundColor: "var(--treat-card)",
-  color: "var(--treat-text)",
-  fontFamily: "var(--treat-font-body)",
+  borderRadius: "8px",
+  border: "1px solid var(--kami-border)",
+  backgroundColor: "var(--kami-warm-sand)",
+  color: "var(--kami-dark-warm)",
+  fontFamily: "var(--kami-font-body)",
   fontSize: 12,
   fontWeight: 500,
   cursor: "pointer"
@@ -102,7 +103,7 @@ export function LogFoodConfirmCard({
           {input.items.map((item, i) => (
             <div key={`${item.name}-${i}`} style={itemRow}>
               <span style={itemName}>{item.name}</span>
-              <span style={{ color: "var(--treat-text-muted)" }}>—</span>
+              <span style={{ color: "var(--kami-stone)" }}>—</span>
               <span style={itemPortion}>{item.portion.description}</span>
             </div>
           ))}

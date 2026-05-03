@@ -109,7 +109,7 @@ export function ChatHeader({
               marginTop: 3
             }}
           >
-            your gentle guide
+            your little treat guide 🌿
           </span>
         </div>
 

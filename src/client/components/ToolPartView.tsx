@@ -15,12 +15,12 @@ interface ToolPartViewProps {
 const toolCard: React.CSSProperties = {
   maxWidth: "85%",
   padding: "10px 14px",
-  borderRadius: "4px 16px 16px 16px",
-  border: "1px solid var(--treat-border)",
-  backgroundColor: "var(--treat-surface)",
-  fontFamily: "var(--treat-font-body)",
+  borderRadius: "8px",
+  border: "0.5px solid var(--kami-border)",
+  backgroundColor: "var(--kami-warm-sand)",
+  fontFamily: "var(--kami-font-body)",
   fontSize: 13,
-  color: "var(--treat-text)"
+  color: "var(--kami-near-black)"
 };
 
 const toolRow: React.CSSProperties = {
@@ -35,19 +35,19 @@ const badge: React.CSSProperties = {
   borderRadius: 10,
   fontSize: 11,
   fontWeight: 500,
-  backgroundColor: "var(--treat-sage-light)",
-  color: "var(--treat-text-strong)"
+  backgroundColor: "var(--kami-tag-bg)",
+  color: "var(--kami-brand)"
 };
 
 const pre: React.CSSProperties = {
   marginTop: 8,
   padding: "8px 10px",
   borderRadius: 8,
-  backgroundColor: "var(--treat-card)",
-  border: "1px solid var(--treat-border)",
+  backgroundColor: "var(--kami-ivory)",
+  border: "1px solid var(--kami-border)",
   fontSize: 11,
-  fontFamily: "monospace",
-  color: "var(--treat-text-muted)",
+  fontFamily: "var(--kami-font-mono)",
+  color: "var(--kami-stone)",
   whiteSpace: "pre-wrap",
   overflowX: "auto",
   maxHeight: 160
@@ -65,8 +65,8 @@ export function ToolPartView({
       <div className="flex justify-start">
         <div style={toolCard}>
           <div style={toolRow}>
-            <GearIcon size={13} style={{ color: "var(--treat-sage)", flexShrink: 0 }} />
-            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>{toolName}</span>
+            <GearIcon size={13} style={{ color: "var(--kami-stone)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 500, color: "var(--kami-dark-warm)" }}>{toolName}</span>
             <span style={badge}>Done</span>
           </div>
           <pre style={pre}>{JSON.stringify(part.output, null, 2)}</pre>
@@ -93,13 +93,13 @@ export function ToolPartView({
         <div
           style={{
             ...toolCard,
-            border: "1.5px solid var(--treat-caramel)",
-            backgroundColor: "rgba(200,149,108,0.07)"
+            border: "0.5px solid var(--kami-border)",
+            backgroundColor: "var(--kami-ivory)"
           }}
         >
           <div style={{ ...toolRow, marginBottom: 6 }}>
-            <GearIcon size={13} style={{ color: "var(--treat-caramel)", flexShrink: 0 }} />
-            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>
+            <GearIcon size={13} style={{ color: "var(--kami-stone)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 500, color: "var(--kami-dark-warm)" }}>
               Approval needed: {toolName}
             </span>
           </div>
@@ -116,14 +116,15 @@ export function ToolPartView({
                 alignItems: "center",
                 gap: 5,
                 padding: "5px 12px",
-                borderRadius: "4px 12px 12px 4px",
+                borderRadius: "8px",
                 border: "none",
-                backgroundColor: "var(--treat-primary)",
-                color: "#FFFFFF",
-                fontFamily: "var(--treat-font-body)",
+                backgroundColor: "var(--kami-brand)",
+                color: "#faf9f5",
+                fontFamily: "var(--kami-font-body)",
                 fontSize: 12,
-                fontWeight: 600,
-                cursor: "pointer"
+                fontWeight: 500,
+                cursor: "pointer",
+                boxShadow: "0 0 0 1px var(--kami-border)"
               }}
             >
               <CheckCircleIcon size={13} />
@@ -140,11 +141,11 @@ export function ToolPartView({
                 alignItems: "center",
                 gap: 5,
                 padding: "5px 12px",
-                borderRadius: "4px 12px 12px 4px",
-                border: "1px solid var(--treat-border)",
-                backgroundColor: "var(--treat-card)",
-                color: "var(--treat-text)",
-                fontFamily: "var(--treat-font-body)",
+                borderRadius: "8px",
+                border: "1px solid var(--kami-border)",
+                backgroundColor: "var(--kami-warm-sand)",
+                color: "var(--kami-dark-warm)",
+                fontFamily: "var(--kami-font-body)",
                 fontSize: 12,
                 fontWeight: 500,
                 cursor: "pointer"
@@ -168,9 +169,9 @@ export function ToolPartView({
       <div className="flex justify-start">
         <div style={toolCard}>
           <div style={toolRow}>
-            <XCircleIcon size={13} style={{ color: "var(--treat-gentle-no)", flexShrink: 0 }} />
-            <span style={{ fontWeight: 600, color: "var(--treat-text-strong)" }}>{toolName}</span>
-            <span style={{ ...badge, backgroundColor: "rgba(196,123,107,0.15)", color: "var(--treat-gentle-no)" }}>
+            <XCircleIcon size={13} style={{ color: "var(--kami-danger)", flexShrink: 0 }} />
+            <span style={{ fontWeight: 500, color: "var(--kami-dark-warm)" }}>{toolName}</span>
+            <span style={{ ...badge, backgroundColor: "rgba(220,38,38,0.08)", color: "var(--kami-danger)" }}>
               Rejected
             </span>
           </div>
@@ -186,9 +187,9 @@ export function ToolPartView({
           <div style={toolRow}>
             <GearIcon
               size={13}
-              style={{ color: "var(--treat-sage)", flexShrink: 0, animation: "spin 1s linear infinite" }}
+              style={{ color: "var(--kami-stone)", flexShrink: 0, animation: "spin 1s linear infinite" }}
             />
-            <span style={{ color: "var(--treat-text-muted)" }}>Running {toolName}…</span>
+            <span style={{ color: "var(--kami-stone)" }}>Running {toolName}…</span>
           </div>
         </div>
       </div>

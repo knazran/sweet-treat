@@ -4,27 +4,38 @@
 @source "../../node_modules/streamdown/dist/*.js";
 @source "../../node_modules/@streamdown/code/dist/*.js";
 
-/* ── Journal Design Tokens ───────────────────────────────────── */
+/* ── Soft Girl × Kami Design Tokens ─────────────────────────── */
 :root {
-  --treat-bg:           #FBF8F2;
-  --treat-surface:      #F4EFE6;
-  --treat-card:         #FFFEF9;
-  --treat-text:         #3A2E28;
-  --treat-text-strong:  #2D4A35;
-  --treat-text-muted:   #8C7E74;
-  --treat-primary:      #74A12E;
-  --treat-primary-dark: #5A8020;
-  --treat-sage:         #8BA888;
-  --treat-sage-light:   #C4D4BC;
-  --treat-caramel:      #C8956C;
-  --treat-blush:        #E8C4B8;
-  --treat-lavender:     #D4C8E4;
-  --treat-border:       #E0D8CC;
-  --treat-gentle-no:    #C47B6B;
-  --treat-line-color:   rgba(139, 168, 136, 0.18);
+  /* Core palette — dusty rose + sage */
+  --kami-brand:        #C4728A;
+  --kami-brand-light:  #D4849A;
+  --kami-parchment:    #FDF5F7;
+  --kami-ivory:        #FFFAF9;
+  --kami-warm-sand:    #F2E8EC;
+  --kami-near-black:   #2D2022;
+  --kami-dark-warm:    #4A2F35;
+  --kami-olive:        #6B4E55;
+  --kami-stone:        #8C6B72;
+  --kami-border:       #EDCDD6;
+  --kami-border-soft:  #F2D9E0;
+  --kami-tag-bg:       #F0F7F0;
+  --kami-danger:       #DC2626;
 
-  --treat-font-script:  'Caveat', cursive;
-  --treat-font-body:    'Quicksand', 'DM Sans', system-ui, sans-serif;
+  /* Pastel accent trio */
+  --kami-mint:         #A8C9B4;
+  --kami-blush:        #F2A8B8;
+  --kami-peach:        #F7C5A0;
+
+  /* Washi tape colors */
+  --kami-washi-rose:   #F2A8B8;
+  --kami-washi-sage:   #A8C9B0;
+  --kami-washi-sand:   #F0D9C0;
+
+  /* Typography */
+  --kami-font-serif:  'Lora', Georgia, Palatino, 'Times New Roman', serif;
+  --kami-font-body:   'DM Sans', system-ui, sans-serif;
+  --kami-font-mono:   'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --kami-font-accent: 'Nunito', 'DM Sans', system-ui, sans-serif;
 }
 
 html,
@@ -33,9 +44,9 @@ body,
   width: 100%;
   height: 100%;
   margin: 0;
-  font-family: var(--treat-font-body);
-  background-color: var(--treat-bg);
-  color: var(--treat-text);
+  font-family: var(--kami-font-body);
+  background-color: var(--kami-parchment);
+  color: var(--kami-near-black);
 }
 
 /* ── Prevent 300ms tap delay on touch devices ────────────────── */
@@ -50,27 +61,10 @@ body::before {
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.45;
+  opacity: 0.25;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 300px 300px;
-}
-
-/* ── Subtle ruled notebook lines ─────────────────────────────── */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 27px,
-    var(--treat-line-color) 27px,
-    var(--treat-line-color) 28px
-  );
-  background-position: 0 56px;
 }
 
 #root {
@@ -79,154 +73,249 @@ body::after {
   overflow: hidden;
 }
 
+/* ── Torn paper bottom edge on the header ────────────────────── */
+.kami-header-torn {
+  position: relative;
+}
+
+.kami-header-torn::after {
+  content: "";
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--kami-parchment);
+  z-index: 2;
+  clip-path: polygon(
+    0% 0%, 1.5% 100%, 3.5% 15%, 5.5% 90%, 7.5% 8%,
+    9.5% 85%, 11.5% 18%, 13.5% 92%, 15.5% 5%, 17.5% 80%,
+    19.5% 22%, 21.5% 88%, 23.5% 10%, 25.5% 78%, 27.5% 28%,
+    29.5% 92%, 31.5% 6%, 33.5% 82%, 35.5% 20%, 37.5% 95%,
+    39.5% 8%, 41.5% 75%, 43.5% 30%, 45.5% 90%, 47.5% 5%,
+    49.5% 85%, 51.5% 18%, 53.5% 92%, 55.5% 10%, 57.5% 78%,
+    59.5% 25%, 61.5% 88%, 63.5% 8%, 65.5% 80%, 67.5% 22%,
+    69.5% 95%, 71.5% 12%, 73.5% 85%, 75.5% 18%, 77.5% 90%,
+    79.5% 5%, 81.5% 78%, 83.5% 28%, 85.5% 92%, 87.5% 8%,
+    89.5% 82%, 91.5% 20%, 93.5% 90%, 95.5% 6%, 97.5% 84%,
+    100% 0%
+  );
+}
+
+/* ── Washi tape elements ─────────────────────────────────────── */
+.kami-washi-rose {
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 72px;
+  height: 16px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 3px,
+      rgba(255, 255, 255, 0.2) 3px,
+      rgba(255, 255, 255, 0.2) 4px
+    ),
+    linear-gradient(to bottom, rgba(242, 168, 184, 0.7), rgba(242, 168, 184, 0.7));
+  transform: rotate(-2deg);
+  border-radius: 1px;
+}
+
+.kami-washi-sage {
+  position: absolute;
+  top: -6px;
+  right: 24px;
+  width: 56px;
+  height: 14px;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 3px,
+      rgba(255, 255, 255, 0.2) 3px,
+      rgba(255, 255, 255, 0.2) 4px
+    ),
+    linear-gradient(to bottom, rgba(168, 201, 176, 0.65), rgba(168, 201, 176, 0.65));
+  transform: rotate(1.5deg);
+  border-radius: 1px;
+}
+
+.kami-chip-tape {
+  position: absolute;
+  top: -6px;
+  left: 18px;
+  width: 40px;
+  height: 12px;
+  border-radius: 1px;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
 /* ── Bubble slide-in animation ───────────────────────────────── */
 @keyframes bubble-in {
-  from { opacity: 0; transform: translateY(6px) rotate(var(--chip-rot, 0deg)); }
-  to   { opacity: 1; transform: translateY(0)   rotate(var(--chip-rot, 0deg)); }
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-.treat-bubble {
-  animation: bubble-in 0.26s cubic-bezier(0.34, 1.1, 0.64, 1) forwards;
+.kami-bubble {
+  animation: bubble-in 0.22s ease-out forwards;
 }
 
-/* Stagger incoming assistant bubbles */
-.treat-bubble:nth-child(2) { animation-delay: 0.04s; }
-.treat-bubble:nth-child(3) { animation-delay: 0.08s; }
-.treat-bubble:nth-child(4) { animation-delay: 0.12s; }
+.kami-bubble:nth-child(2) { animation-delay: 0.04s; }
+.kami-bubble:nth-child(3) { animation-delay: 0.08s; }
+.kami-bubble:nth-child(4) { animation-delay: 0.12s; }
+
+/* ── Assistant bubble left-border accent ─────────────────────── */
+.kami-bubble-assistant {
+  border-left: 2px solid var(--kami-blush) !important;
+}
 
 /* ── Streamdown markdown in AI bubbles ───────────────────────── */
-.treat-streamdown.sd-theme {
+.kami-streamdown.sd-theme {
   background: transparent !important;
-  font-family: var(--treat-font-body);
+  font-family: var(--kami-font-body);
   font-size: 15px;
-  line-height: 1.65;
-  color: var(--treat-text);
+  line-height: 1.5;
+  color: var(--kami-near-black);
 }
 
-.treat-streamdown.sd-theme p {
+.kami-streamdown.sd-theme p {
   margin: 0 0 0.45rem;
 }
 
-.treat-streamdown.sd-theme p:last-child {
+.kami-streamdown.sd-theme p:last-child {
   margin-bottom: 0;
 }
 
-.treat-streamdown.sd-theme code {
-  background: rgba(139, 168, 136, 0.18);
+.kami-streamdown.sd-theme code {
+  background: var(--kami-tag-bg);
   border-radius: 4px;
   padding: 1px 5px;
   font-size: 0.875em;
+  font-family: var(--kami-font-mono);
 }
 
-.treat-streamdown.sd-theme pre {
-  background: rgba(139, 168, 136, 0.1);
-  border: 1px solid var(--treat-sage-light);
-  border-radius: 10px;
+.kami-streamdown.sd-theme pre {
+  background: var(--kami-ivory);
+  border: 1px solid var(--kami-border);
+  border-radius: 8px;
   padding: 12px;
   overflow-x: auto;
+  font-family: var(--kami-font-mono);
 }
 
-/* ── Typing dots ─────────────────────────────────────────────── */
+/* ── Typing dots — pastel cycling ────────────────────────────── */
 @keyframes typing-dot {
-  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
-  30%           { opacity: 1;    transform: translateY(-3px); }
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30%           { opacity: 1;   transform: translateY(-3px); }
 }
 
-.treat-typing-dot {
+.kami-typing-dot {
   display: inline-block;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--treat-sage);
+  background: var(--kami-blush);
   animation: typing-dot 1.3s ease-in-out infinite;
 }
 
-.treat-typing-dot:nth-child(2) { animation-delay: 0.22s; }
-.treat-typing-dot:nth-child(3) { animation-delay: 0.44s; }
-
-/* ── Post-it chip hover ──────────────────────────────────────── */
-.treat-chip {
-  /* --chip-rot is set per-chip via inline style */
-  transform: rotate(var(--chip-rot, 0deg));
-  transition: transform 0.18s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.15s ease;
+.kami-typing-dot:nth-child(2) {
+  background: var(--kami-mint);
+  animation-delay: 0.22s;
 }
 
-.treat-chip:hover:not(:disabled) {
-  transform: translateY(-3px) rotate(calc(var(--chip-rot, 0deg) * -1));
-  box-shadow: 0 6px 16px rgba(60,45,30,0.13);
+.kami-typing-dot:nth-child(3) {
+  background: var(--kami-peach);
+  animation-delay: 0.44s;
 }
 
-.treat-chip:active:not(:disabled) {
-  transform: translateY(0) rotate(0deg);
+/* ── Prompt chip hover ───────────────────────────────────────── */
+.kami-chip {
+  position: relative;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.kami-chip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(196, 114, 138, 0.14);
+}
+
+.kami-chip:active:not(:disabled) {
+  transform: translateY(0);
   box-shadow: none;
   transition-duration: 0.08s;
 }
 
 /* ── Send button ─────────────────────────────────────────────── */
-.treat-send-btn {
-  transition: background-color 0.15s ease, transform 0.12s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.15s ease;
+.kami-send-btn {
+  transition: background-color 0.15s ease, transform 0.12s ease-out, box-shadow 0.15s ease;
 }
 
-.treat-send-btn:not(:disabled):hover {
-  background-color: var(--treat-primary-dark) !important;
-  transform: scale(1.08);
-  box-shadow: 0 3px 10px rgba(116, 161, 46, 0.38);
+.kami-send-btn:not(:disabled):hover {
+  background-color: var(--kami-brand-light) !important;
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2px var(--kami-brand-light);
 }
 
-.treat-send-btn:not(:disabled):active {
-  transform: scale(0.95);
+.kami-send-btn:not(:disabled):active {
+  transform: scale(0.96);
 }
 
 /* ── Textarea smooth height expansion ────────────────────────── */
-.treat-textarea {
+.kami-textarea {
   transition: height 0.1s ease;
 }
 
+.kami-textarea::placeholder {
+  color: var(--kami-stone);
+  font-style: normal;
+}
+
 /* ── Input container hover + focus ring ──────────────────────── */
-.treat-input-focus {
+.kami-input-focus {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.treat-input-focus:hover {
-  border-color: var(--treat-sage-light) !important;
+.kami-input-focus:hover {
+  border-color: var(--kami-border-soft) !important;
 }
 
-.treat-input-focus:focus-within {
-  border-color: var(--treat-sage) !important;
-  box-shadow: 0 0 0 3px rgba(139,168,136,0.18), inset 0 1px 3px rgba(60,45,30,0.05) !important;
+.kami-input-focus:focus-within {
+  border-color: var(--kami-brand) !important;
+  box-shadow: 0 0 0 2px rgba(196, 114, 138, 0.15) !important;
 }
 
 /* ── Clear button shake on confirm ───────────────────────────── */
-@keyframes treat-shake {
+@keyframes kami-shake {
   0%, 100% { transform: translateX(0); }
-  20%       { transform: translateX(-3px) rotate(-4deg); }
-  40%       { transform: translateX(3px)  rotate(4deg); }
-  60%       { transform: translateX(-2px) rotate(-2deg); }
-  80%       { transform: translateX(2px)  rotate(2deg); }
+  20%       { transform: translateX(-3px); }
+  40%       { transform: translateX(3px); }
+  60%       { transform: translateX(-2px); }
+  80%       { transform: translateX(2px); }
 }
 
-.treat-clear-shake {
-  animation: treat-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+.kami-clear-shake {
+  animation: kami-shake 0.38s ease-out;
 }
 
 /* ── Clear button danger state ───────────────────────────────── */
-.treat-clear-danger {
-  background-color: rgba(196,123,107,0.12) !important;
-  border-color: var(--treat-gentle-no) !important;
-  color: var(--treat-gentle-no) !important;
+.kami-clear-danger {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+  border-color: var(--kami-danger) !important;
+  color: var(--kami-danger) !important;
 }
 
 /* ── Reduced motion ──────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
-  .treat-bubble,
-  .treat-typing-dot,
-  .treat-chip,
-  .treat-send-btn,
-  .treat-textarea,
-  .treat-input-focus,
-  .treat-clear-shake {
+  .kami-bubble,
+  .kami-typing-dot,
+  .kami-chip,
+  .kami-send-btn,
+  .kami-textarea,
+  .kami-input-focus,
+  .kami-clear-shake {
     animation: none !important;
     transition: none !important;
-    transform: rotate(var(--chip-rot, 0deg)) !important;
   }
 }

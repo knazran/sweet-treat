@@ -36,8 +36,8 @@ export function ChatInput({
   return (
     <div
       style={{
-        borderTop: "1px solid var(--treat-border)",
-        backgroundColor: "var(--treat-bg)"
+        borderTop: "1px solid var(--kami-border)",
+        backgroundColor: "var(--kami-parchment)"
       }}
     >
       <form
@@ -64,19 +64,35 @@ export function ChatInput({
           onRemove={onRemoveAttachment}
         />
 
-        {/* Notepad-spine input container */}
+        {/* Input container */}
+        <div style={{ position: "relative" }}>
+          {/* Washi tape strip peeking over the top-left of the input */}
+          <div style={{
+            position: "absolute",
+            top: -7,
+            left: 24,
+            width: 52,
+            height: 14,
+            borderRadius: 1,
+            background: [
+              "repeating-linear-gradient(45deg, transparent, transparent 3px, rgba(255,255,255,0.2) 3px, rgba(255,255,255,0.2) 4px)",
+              "linear-gradient(to bottom, rgba(242,168,184,0.65), rgba(242,168,184,0.65))"
+            ].join(", "),
+            transform: "rotate(-1.5deg)",
+            pointerEvents: "none",
+            zIndex: 1
+          }} />
         <div
-          className="treat-input-wrap treat-input-focus"
+          className="kami-input-focus"
           style={{
             display: "flex",
             alignItems: "flex-end",
             gap: 10,
-            borderRadius: "3px 16px 16px 3px",
-            border: "1.5px solid var(--treat-border)",
-            backgroundColor: "var(--treat-card)",
+            borderRadius: "12px",
+            border: "1px solid var(--kami-border)",
+            backgroundColor: "var(--kami-ivory)",
             padding: "10px 10px 10px 18px",
-            boxShadow: "3px 4px 0 rgba(60,45,30,0.06), 0 1px 8px rgba(60,45,30,0.04)",
-            transition: "border-color 0.15s, box-shadow 0.15s"
+            boxShadow: "0 4px 24px rgba(0,0,0,0.05)"
           }}
         >
           {/* Attach button */}
@@ -95,7 +111,7 @@ export function ChatInput({
               borderRadius: "50%",
               border: "none",
               backgroundColor: "transparent",
-              color: "var(--treat-sage)",
+              color: "var(--kami-stone)",
               cursor: (!connected || isStreaming) ? "default" : "pointer",
               opacity: (!connected || isStreaming) ? 0.4 : 1,
               transition: "color 0.15s, background-color 0.15s",
@@ -103,12 +119,12 @@ export function ChatInput({
             }}
             onMouseEnter={(e) => {
               if (connected && !isStreaming) {
-                (e.currentTarget as HTMLButtonElement).style.color = "var(--treat-text-strong)";
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--treat-surface)";
+                (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-dark-warm)";
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--kami-warm-sand)";
               }
             }}
             onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.color = "var(--treat-sage)";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-stone)";
               (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent";
             }}
           >
@@ -118,7 +134,7 @@ export function ChatInput({
           {/* Textarea */}
           <textarea
             ref={textareaRef}
-            className="treat-textarea"
+            className="kami-textarea"
             value={input}
             onChange={(e) => onInputChange(e.target.value)}
             onKeyDown={(e) => {
@@ -146,11 +162,11 @@ export function ChatInput({
               outline: "none",
               resize: "none",
               backgroundColor: "transparent",
-              fontFamily: "var(--treat-font-body)",
+              fontFamily: "var(--kami-font-body)",
               fontSize: 16,
-              fontStyle: input ? "normal" : "italic",
-              lineHeight: 1.55,
-              color: "var(--treat-text)",
+              fontStyle: "normal",
+              lineHeight: 1.5,
+              color: "var(--kami-near-black)",
               maxHeight: 160,
               overflowY: "auto",
               paddingTop: 6,
@@ -172,9 +188,9 @@ export function ChatInput({
                 width: 36,
                 height: 36,
                 borderRadius: "8px",
-                border: "1.5px solid var(--treat-border)",
-                backgroundColor: "var(--treat-surface)",
-                color: "var(--treat-text-strong)",
+                border: "1px solid var(--kami-border)",
+                backgroundColor: "var(--kami-warm-sand)",
+                color: "var(--kami-dark-warm)",
                 cursor: "pointer",
                 marginBottom: 2
               }}
@@ -186,7 +202,7 @@ export function ChatInput({
               type="submit"
               aria-label="Send message"
               disabled={!canSend}
-              className="treat-send-btn"
+              className="kami-send-btn"
               style={{
                 flexShrink: 0,
                 display: "flex",
@@ -194,12 +210,11 @@ export function ChatInput({
                 justifyContent: "center",
                 width: 36,
                 height: 36,
-                borderRadius: canSend ? "6px 14px 14px 6px" : "50%",
+                borderRadius: "8px",
                 border: "none",
-                backgroundColor: canSend ? "var(--treat-primary)" : "var(--treat-border)",
-                color: canSend ? "#FFFFFF" : "var(--treat-text-muted)",
+                backgroundColor: canSend ? "var(--kami-brand)" : "var(--kami-warm-sand)",
+                color: canSend ? "#faf9f5" : "var(--kami-stone)",
                 cursor: canSend ? "pointer" : "default",
-                transition: "background-color 0.15s, border-radius 0.2s",
                 marginBottom: 2
               }}
             >
