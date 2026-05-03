@@ -66,13 +66,24 @@ export class ChatAgent extends AIChatAgent<Env> {
     await this.removeMcpServer(serverId);
   }
 
+  @callable()
+  async clearToday() {
+    const todayMidnightUtc = Date.UTC(
+      new Date().getUTCFullYear(),
+      new Date().getUTCMonth(),
+      new Date().getUTCDate()
+    );
+    this.sql`DELETE FROM food_items WHERE log_id IN (SELECT id FROM food_log WHERE timestamp >= ${todayMidnightUtc})`;
+    this.sql`DELETE FROM food_log WHERE timestamp >= ${todayMidnightUtc}`;
+  }
+
   async onChatMessage(_onFinish: unknown, options?: OnChatMessageOptions) {
     const mcpTools = this.mcp.getAITools();
 
     const model =
       this.env.AI_PROVIDER === "gateway"
-        ? createGateway({ apiKey: this.env.VERCEL_AI_GATEWAY_KEY })("moonshotai/kimi-k2.6")
-        : createWorkersAI({ binding: this.env.AI })("@cf/moonshotai/kimi-k2.6", {
+        ? createGateway({ apiKey: this.env.VERCEL_AI_GATEWAY_KEY })("openai/gpt-5.4-mini")
+        : createWorkersAI({ binding: this.env.AI })("@cf/openai/gpt-5.4-mini", {
             sessionAffinity: this.sessionAffinity
           });
 

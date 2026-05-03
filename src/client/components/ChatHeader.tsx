@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { TrashIcon } from "@phosphor-icons/react";
+import { TrashIcon, ArrowClockwiseIcon } from "@phosphor-icons/react";
 import type { MCPServersState } from "agents";
 import { McpPanel } from "./McpPanel";
 import { ThemeToggle } from "./ThemeToggle";
@@ -9,6 +9,7 @@ interface ChatHeaderProps {
   showDebug: boolean;
   onToggleDebug: (v: boolean) => void;
   onClear: () => void;
+  onClearToday: () => Promise<void>;
   mcpState: MCPServersState;
   onAddServer: (name: string, url: string) => Promise<void>;
   onRemoveServer: (id: string) => Promise<void>;
@@ -19,6 +20,7 @@ export function ChatHeader({
   showDebug,
   onToggleDebug,
   onClear,
+  onClearToday,
   mcpState,
   onAddServer,
   onRemoveServer
@@ -32,9 +34,9 @@ export function ChatHeader({
   const handleClear = () => {
     if (!clearPending) {
       setClearPending(true);
-      clearBtnRef.current?.classList.add("treat-clear-shake");
+      clearBtnRef.current?.classList.add("kami-clear-shake");
       clearBtnRef.current?.addEventListener("animationend", () => {
-        clearBtnRef.current?.classList.remove("treat-clear-shake");
+        clearBtnRef.current?.classList.remove("kami-clear-shake");
       }, { once: true });
       clearTimerRef.current = setTimeout(() => setClearPending(false), 2200);
     } else {
@@ -61,36 +63,53 @@ export function ChatHeader({
 
   return (
     <header
+      className="kami-header-torn px-5 py-3"
       style={{
-        backgroundColor: "var(--treat-bg)",
-        borderBottom: "1px solid var(--treat-border)"
+        backgroundColor: "var(--kami-parchment)",
+        borderBottom: "1px solid var(--kami-border)"
       }}
-      className="px-5 py-3"
     >
       <div className="max-w-3xl mx-auto flex items-center justify-between">
         {/* Brand */}
         <div className="flex flex-col">
           <h1
             style={{
-              fontFamily: "var(--treat-font-script)",
-              color: "var(--treat-text-strong)",
+              fontFamily: "var(--kami-font-serif)",
+              color: "var(--kami-near-black)",
               fontSize: "1.6rem",
-              fontWeight: 600,
+              fontWeight: 500,
               lineHeight: 1.1,
               margin: 0
             }}
           >
             Can I Have A Treat?
           </h1>
+          {/* Ink scribble underline */}
+          <svg
+            viewBox="0 0 200 8"
+            width="200"
+            height="8"
+            aria-hidden="true"
+            style={{ display: "block", margin: "2px 0 0", opacity: 0.45 }}
+          >
+            <path
+              d="M2,6 C20,2 40,8 60,4 C80,0 100,7 120,4 C140,1 160,7 198,3"
+              fill="none"
+              stroke="var(--kami-brand)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
           <span
             style={{
-              fontFamily: "var(--treat-font-body)",
-              color: "var(--treat-text-muted)",
+              fontFamily: "var(--kami-font-body)",
+              color: "var(--kami-stone)",
               fontSize: "11px",
-              letterSpacing: "0.04em"
+              letterSpacing: "0.04em",
+              marginTop: 3
             }}
           >
-            your gentle guide ✦
+            your gentle guide
           </span>
         </div>
 
@@ -104,10 +123,41 @@ export function ChatHeader({
               width: 7,
               height: 7,
               borderRadius: "50%",
-              backgroundColor: connected ? "#74A12E" : "#C47B6B",
+              backgroundColor: connected ? "var(--kami-brand)" : "var(--kami-danger)",
               flexShrink: 0
             }}
           />
+
+          {/* Clear today's food log — for testing */}
+          <button
+            type="button"
+            aria-label="Clear today's food log"
+            title="Clear today's food log"
+            onClick={onClearToday}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: 32,
+              height: 32,
+              borderRadius: 8,
+              border: "1px solid var(--kami-border)",
+              backgroundColor: "transparent",
+              color: "var(--kami-stone)",
+              cursor: "pointer",
+              transition: "background-color 0.2s, color 0.2s"
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--kami-warm-sand)";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-dark-warm)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent";
+              (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-stone)";
+            }}
+          >
+            <ArrowClockwiseIcon size={15} />
+          </button>
 
           {/* Clear button — two-tap confirmation */}
           <button
@@ -123,22 +173,22 @@ export function ChatHeader({
               width: 32,
               height: 32,
               borderRadius: 8,
-              border: `1px solid ${clearPending ? "var(--treat-gentle-no)" : "var(--treat-border)"}`,
-              backgroundColor: clearPending ? "rgba(196,123,107,0.1)" : "transparent",
-              color: clearPending ? "var(--treat-gentle-no)" : "var(--treat-text-muted)",
+              border: `1px solid ${clearPending ? "var(--kami-danger)" : "var(--kami-border)"}`,
+              backgroundColor: clearPending ? "rgba(220,38,38,0.08)" : "transparent",
+              color: clearPending ? "var(--kami-danger)" : "var(--kami-stone)",
               cursor: "pointer",
               transition: "background-color 0.2s, color 0.2s, border-color 0.2s"
             }}
             onMouseEnter={(e) => {
               if (!clearPending) {
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--treat-surface)";
-                (e.currentTarget as HTMLButtonElement).style.color = "var(--treat-text-strong)";
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = "var(--kami-warm-sand)";
+                (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-dark-warm)";
               }
             }}
             onMouseLeave={(e) => {
               if (!clearPending) {
                 (e.currentTarget as HTMLButtonElement).style.backgroundColor = "transparent";
-                (e.currentTarget as HTMLButtonElement).style.color = "var(--treat-text-muted)";
+                (e.currentTarget as HTMLButtonElement).style.color = "var(--kami-stone)";
               }
             }}
           >
@@ -157,9 +207,9 @@ export function ChatHeader({
                     fontSize: 11,
                     padding: "3px 8px",
                     borderRadius: 6,
-                    border: "1px solid var(--treat-border)",
+                    border: "1px solid var(--kami-border)",
                     backgroundColor: "transparent",
-                    color: "var(--treat-text-muted)",
+                    color: "var(--kami-stone)",
                     cursor: "pointer"
                   }}
                 >
@@ -176,7 +226,7 @@ export function ChatHeader({
                   </div>
                 )}
               </div>
-              <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--treat-text-muted)", cursor: "pointer" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 11, color: "var(--kami-stone)", cursor: "pointer" }}>
                 <input
                   type="checkbox"
                   checked={showDebug}

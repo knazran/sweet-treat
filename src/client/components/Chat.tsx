@@ -81,6 +81,14 @@ export function Chat() {
     [agent]
   );
 
+  const handleClearToday = useCallback(async () => {
+    try {
+      await agent.stub.clearToday();
+    } catch (e) {
+      console.error("Failed to clear today's log:", e);
+    }
+  }, [agent]);
+
   const {
     messages,
     sendMessage,
@@ -187,7 +195,7 @@ export function Chat() {
   return (
     <div
       className="flex flex-col relative"
-      style={{ height: "100dvh", backgroundColor: "var(--treat-bg)" }}
+      style={{ height: "100dvh", backgroundColor: "var(--kami-parchment)" }}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
@@ -198,13 +206,13 @@ export function Chat() {
           style={{
             backgroundColor: "rgba(255,250,245,0.85)",
             backdropFilter: "blur(6px)",
-            border: "2px dashed var(--treat-sage)",
+            border: "2px dashed var(--kami-border)",
             borderRadius: 16
           }}
         >
-          <div className="flex flex-col items-center gap-2" style={{ color: "var(--treat-text-strong)" }}>
+          <div className="flex flex-col items-center gap-2" style={{ color: "var(--kami-dark-warm)" }}>
             <PhosphorImageIcon size={36} />
-            <span style={{ fontFamily: "var(--treat-font-body)", fontSize: 15, fontWeight: 500 }}>
+            <span style={{ fontFamily: "var(--kami-font-body)", fontSize: 15, fontWeight: 500 }}>
               drop images here
             </span>
           </div>
@@ -215,6 +223,7 @@ export function Chat() {
         showDebug={showDebug}
         onToggleDebug={setShowDebug}
         onClear={clearHistory}
+        onClearToday={handleClearToday}
         mcpState={mcpState}
         onAddServer={handleAddServer}
         onRemoveServer={handleRemoveServer}
