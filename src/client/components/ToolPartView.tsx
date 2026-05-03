@@ -1,5 +1,8 @@
 import { getToolName, isToolUIPart, type UIMessage } from "ai";
 import { GearIcon, CheckCircleIcon, XCircleIcon } from "@phosphor-icons/react";
+import { LogFoodConfirmCard } from "./LogFoodConfirmCard";
+import type { z } from "zod";
+import type { LogFoodSchema } from "../../server/tools/logFood";
 
 interface ToolPartViewProps {
   part: UIMessage["parts"][number];
@@ -73,7 +76,18 @@ export function ToolPartView({
   }
 
   if ("approval" in part && part.state === "approval-requested") {
-    const approvalId = (part.approval as { id?: string })?.id;
+    const approvalId = (part.approval as { id?: string })?.id ?? "";
+
+    if (toolName === "logFood") {
+      return (
+        <LogFoodConfirmCard
+          input={part.input as z.infer<typeof LogFoodSchema>}
+          approvalId={approvalId}
+          addToolApprovalResponse={addToolApprovalResponse}
+        />
+      );
+    }
+
     return (
       <div className="flex justify-start">
         <div
