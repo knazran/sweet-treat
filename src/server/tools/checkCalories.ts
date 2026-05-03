@@ -2,8 +2,6 @@ import { tool } from "ai";
 import { z } from "zod";
 import type { AgentContext } from "./types";
 
-const DAILY_TARGET = 1800;
-
 function getMealsRemainingSlots(hour: number): string[] {
   if (hour < 10) return ["breakfast", "lunch", "dinner"];
   if (hour < 14) return ["lunch", "dinner"];
@@ -55,9 +53,10 @@ export function buildCheckCaloriesTool(agent: AgentContext) {
         (slot) => !loggedSlots.has(slot)
       ).length;
 
-      const MAIN_MEALS = ["breakfast", "lunch", "dinner"];
-      const mealsTaken = MAIN_MEALS.filter((slot) => loggedSlots.has(slot)).length;
-      const expectedByNow = (DAILY_TARGET / 3) * mealsTaken - 300;
+      const MEAL_BUDGET: Record<string, number> = { breakfast: 400, lunch: 600, dinner: 600 };
+      const expectedByNow = ["breakfast", "lunch", "dinner"]
+        .filter((slot) => loggedSlots.has(slot))
+        .reduce((sum, slot) => sum + MEAL_BUDGET[slot], 0);
 
       let signal: "on_track" | "slow_down";
       if (nothingLoggedYet) {
